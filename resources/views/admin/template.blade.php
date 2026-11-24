@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -6,11 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Admin Panel') - UNPAM SI</title>
+
+    {{-- CSS: Bootstrap dulu, baru DataTables (versi Bootstrap 5) --}}
     <link rel="stylesheet" href="{{ asset('bootstrap-5.3.8-dist/css/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/dataTables.bootstrap5.min.css">
+
+    {{-- Token API untuk request AJAX --}}
     <script>
         const API_TOKEN = "{{ session('api_token') }}";
     </script>
-</head>
+
     <style>
         :root {
             --admin-yellow: #ffc107;
@@ -247,8 +251,7 @@
     </style>
 
     @stack('styles')
-
-
+</head>
 
 <body>
 
@@ -374,6 +377,16 @@
                 </a>
             </li>
 
+            {{-- Data Users --}}
+            <li class="nav-item">
+                <a
+                    href="{{ route('admin.admin.users') }}"
+                    class="nav-link {{ request()->routeIs('admin.admin.users') ? 'active' : '' }}"
+                >
+                    Data Users
+                </a>
+            </li>
+
         </ul>
 
     </aside>
@@ -449,9 +462,17 @@
     </footer>
 
 
-    {{-- Bootstrap JavaScript --}}
+    {{-- Bootstrap JS --}}
     <script src="{{ asset('bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js') }}"></script>
 
+    {{-- jQuery harus sebelum DataTables --}}
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    {{-- DataTables JS + integrasi Bootstrap 5 --}}
+    <script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.8/js/dataTables.bootstrap5.min.js"></script>
+
+    {{-- Script per halaman (pakai @push('scripts') di halaman) --}}
     @stack('scripts')
 
 </body>

@@ -24,6 +24,26 @@ class AdminAuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
+            $user = Auth::user();
+            $user->tokens()->delete();
+            $token = $user->createToken('auth_token')->plainTextToken;
+            session(['api_token' => $token]);
+
+            if ($request->expectsJson()){
+                return response()->json([
+                    'message' => 'Login berhasil',
+                    'access_token' => $token,
+                    'token_type' => 'Bearer',
+                    'user' => [
+                        'id' => $user->id,
+                        'name' => $user->name,
+                        'email' => $user->email,
+                        'phone' => $user->phone,
+                        'address' => $user->address,
+                        'role' => $user->role,
+                    ],
+                ]);
+            }
 
             return redirect()->intended(route('admin.home'));
         }

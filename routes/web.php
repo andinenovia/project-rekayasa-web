@@ -2,6 +2,7 @@
 <?php
 
 use App\Http\Controllers\AdminProjectController;
+use App\Http\Controllers\api\UserController;
 use App\Http\Controllers\Auth\AdminAuthController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProjectController;
@@ -39,6 +40,9 @@ Route::prefix('admin')
 
         Route::resource('projects', AdminProjectController::class)
             ->except(['show']);
+        
+        Route::get('/users', [UserController::class, 'index'])
+            ->name('admin.users');
 
     });
 
